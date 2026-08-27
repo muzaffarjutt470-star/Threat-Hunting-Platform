@@ -1,0 +1,29 @@
+[
+  {
+    "indicator_type": "ip",
+    "value": "203.0.113.50",
+    "source": "Demo Threat Feed",
+    "confidence": 92,
+    "severity": "high",
+    "threat_type": "Command and Control",
+    "description": "Documentation-only demo IP indicator."
+  },
+  {
+    "indicator_type": "domain",
+    "value": "malware.example",
+    "source": "Demo Threat Feed",
+    "confidence": 88,
+    "severity": "high",
+    "threat_type": "Malware Distribution",
+    "description": "Documentation-only demo domain indicator."
+  },
+  {
+    "indicator_type": "sha256",
+    "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source": "Demo Threat Feed",
+    "confidence": 95,
+    "severity": "critical",
+    "threat_type": "Malware",
+    "description": "Documentation-only demo SHA-256 indicator."
+  }
+]

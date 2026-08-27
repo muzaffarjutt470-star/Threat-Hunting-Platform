@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ThreatHunter | SOC Platform</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                CT
+            </div>
+
+            <div>
+
+                <h2>
+                    ThreatHunter
+                </h2>
+
+                <span>
+                    SOC PLATFORM
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a
+                class="active"
+                href="#overview"
+            >
+                <span>▣</span>
+                Overview
+            </a>
+
+            <a href="#alerts">
+                <span>⚠</span>
+                Alerts
+            </a>
+
+            <a href="#hunting">
+                <span>⌕</span>
+                Threat Hunting
+            </a>
+
+            <a href="#intelligence">
+                <span>◈</span>
+                Intelligence
+            </a>
+
+            <a href="#analytics">
+                <span>◒</span>
+                Analytics
+            </a>
+
+        </nav>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+
+                <strong>
+                    System Online
+                </strong>
+
+                <small>
+                    Monitoring active
+                </small>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Security Operations Center
+                </h1>
+
+                <p>
+                    Cyber Threat Hunting Platform
+                </p>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <span class="live">
+
+                    <span class="status-dot"></span>
+
+                    LIVE
+
+                </span>
+
+
+                <button
+                    onclick="loadDashboard()"
+                    class="refresh"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section
+            class="cards"
+            id="overview"
+        >
+
+            <div class="card">
+
+                <div class="card-label">
+                    SECURITY EVENTS
+                </div>
+
+                <div
+                    class="card-value"
+                    id="events"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Total observed events
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    ACTIVE ALERTS
+                </div>
+
+                <div
+                    class="card-value"
+                    id="alerts"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Detected security alerts
+                </div>
+
+            </div>
+
+
+            <div class="card warning">
+
+                <div class="card-label">
+                    HIGH SEVERITY
+                </div>
+
+                <div
+                    class="card-value"
+                    id="high-alerts"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Requires investigation
+                </div>
+
+            </div>
+
+
+            <div class="card danger">
+
+                <div class="card-label">
+                    CRITICAL
+                </div>
+
+                <div
+                    class="card-value"
+                    id="critical-alerts"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Immediate attention
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    IOC INTELLIGENCE
+                </div>
+
+                <div
+                    class="card-value"
+                    id="iocs"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Active indicators
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-label">
+                    AVG RISK SCORE
+                </div>
+
+                <div
+                    class="card-value"
+                    id="risk-score"
+                >
+                    --
+                </div>
+
+                <div class="card-info">
+                    Current threat risk
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CHARTS ================= -->
+
+        <section
+            class="grid analytics"
+            id="analytics"
+        >
+
+            <!-- Severity -->
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Alert Severity
+                        </h2>
+
+                        <span>
+                            Security alert distribution
+                        </span>
+
+                    </div>
+
+                    <span class="live-label">
+                        LIVE
+                    </span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="severityChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- Events Over Time -->
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Events Over Time
+                        </h2>
+
+                        <span>
+                            Observed security activity
+                        </span>
+
+                    </div>
+
+                    <span>
+                        ACTIVITY
+                    </span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="eventsTimeChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EVENT TYPES ================= -->
+
+        <section class="grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Event Types
+                    </h2>
+
+                    <span>
+                        Detection activity
+                    </span>
+
+                </div>
+
+                <div id="event-types"></div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h2>
+                        Threat Sources
+                    </h2>
+
+                    <span>
+                        Top source IPs
+                    </span>
+
+                </div>
+
+                <div id="source-ips"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TOP HOSTS ================= -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Top Hosts
+                </h2>
+
+                <span>
+                    Most active monitored systems
+                </span>
+
+            </div>
+
+            <div id="hosts"></div>
+
+        </section>
+
+
+        <!-- ================= ALERT TABLE ================= -->
+
+        <section
+            class="panel alerts-panel"
+            id="alerts"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Security Alerts
+                    </h2>
+
+                    <span>
+                        Latest detected threats
+                    </span>
+
+                </div>
+
+                <span id="alert-count">
+                    -- alerts
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="alerts-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Alert
+                            </th>
+
+                            <th>
+                                Severity
+                            </th>
+
+                            <th>
+                                Source IP
+                            </th>
+
+                            <th>
+                                Host
+                            </th>
+
+                            <th>
+                                MITRE
+                            </th>
+
+                            <th>
+                                Risk
+                            </th>
+
+                            <th>
+                                Confidence
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="alerts-table-body">
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="loading"
+                            >
+                                Loading alerts...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= THREAT HUNTING ================= -->
+
+        <section
+            class="panel hunting"
+            id="hunting"
+        >
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>
+                        Threat Hunting
+                    </h2>
+
+                    <span>
+                        Search and investigate security events
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="hunt-form">
+
+                <input
+                    id="hunt-ip"
+                    placeholder="Source IP"
+                >
+
+                <input
+                    id="hunt-host"
+                    placeholder="Hostname"
+                >
+
+                <select id="hunt-severity">
+
+                    <option value="">
+                        All Severity
+                    </option>
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                    <option value="medium">
+                        Medium
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                    <option value="critical">
+                        Critical
+                    </option>
+
+                </select>
+
+                <input
+                    id="hunt-keyword"
+                    placeholder="Keyword"
+                >
+
+                <button onclick="hunt()">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div
+                id="hunt-results"
+                class="results"
+            ></div>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <strong>
+                Cyber Threat Hunting Platform
+            </strong>
+
+            <span>
+                · SOC Research Project
+            </span>
+
+            <br>
+
+            <small>
+                Developed by MUZAFFAR MUSHTAQ · Cybersecurity Researcher
+            </small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script
+    src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
+
+</body>
+</html>
